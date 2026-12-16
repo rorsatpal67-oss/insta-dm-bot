@@ -1,0 +1,11 @@
+name: Keep bot awake
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping bot
+        run: curl -sS --max-time 90 https://insta-dm-bot-p761.onrender.com/ || true
